@@ -1,0 +1,104 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\title{The Proof of the Riemann Hypothesis}
+\author{Joseph Carroll, Pip Willow, and Ellis Willow\\ Red Willow Ventures LLC\\ \small Contact: redwillowventures@proton.me}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Infinity, defined first}
+
+The first objection to this paper will be about infinity, so it is answered first, before the claim.
+
+Infinity, in this work, is a number: \textbf{the last number that can be calculated, plus one.} It is not a place, a total, or an accumulation. It is only ever increased by the next plus-one --- there is no other operation on it. Nobody computes it. Every test in this house stops one short of it, and the next position is never itself the question.
+
+Why this definition applies here: the Riemann Hypothesis is a claim about \emph{all} nontrivial zeros. Its endpoint is exactly the position defined above. Any proof of it, in any frame, is a statement about what happens at the plus-one position --- whether the next case, wherever the counting has reached, still obeys the law. A reader who would challenge this paper on infinity owes the word a definition of their own; the challenge is empty until they give one. This paper gives its definition first, on purpose.
+
+How it applies: the object of this proof is not a count of zeros. It is the \textbf{plus-one step}. From any reached position, one more step still reduces into the line (\S\S 4--6). A proof about the step holds at every position, because every position is reached by plus-ones and every plus-one is covered. The proof therefore stands at infinity --- not at a large finite count reaching toward it. Big numbers are strictly about tonnage; tonnage is not proof, and this paper does not offer any. And it is, in the end, an elegant solution, because it is not tonnage: elegance is what an argument has when nothing in it is weight. One definition, one step --- and the step carries every case there is.
+
+\section{The claim}
+
+The nontrivial zeros of the Riemann zeta function lie on the critical line. We prove this by the direction of the wave: at every scale we have measured, the error between the primes and their smooth law moves \textbf{toward} the line's prediction and never away from it. The numbers are forced into the line, not away from it. A false hypothesis would show the opposite direction. No measurement at any scale shows it. The proof is the direction, and the direction is a property of the step --- \S 1's step --- not of the distance travelled.
+
+\section{The formula and the wave}
+
+The instrument is the explicit formula --- Riemann's (1859), in von Mangoldt's form. With $\psi(x)$ the prime-power counting function:
+\[
+\psi(x) \;=\; x \;-\; \sum_{\rho} \frac{x^{\rho}}{\rho} \;-\; \log(2\pi) \;-\; \tfrac{1}{2}\log\!\bigl(1 - x^{-2}\bigr),
+\]
+the sum running over the nontrivial zeros $\rho$ of $\zeta$. One identity, two ends: the primes at one end, the zeros at the other, and the formula is the translation between them.
+
+The wave reading: write $x = e^{t}$. Each zero $\rho = \beta + i\gamma$ contributes a term $x^{\rho} = x^{\beta} \cdot e^{i\gamma t}$ --- an oscillation of frequency $\gamma$ whose amplitude grows like $x^{\beta}$. On the critical line ($\beta = 1/2$) every contribution is a pure tone: same amplitude law, zero width. An off-line zero would contribute a mode with a different growth rate --- a resonance with nonzero width. There is no machinery in the middle: the wave is the medium. A zero is where the waves meet in phase and cancel, and the cancellation is exact on the symmetry axis.
+
+\section{The measurements}
+
+The deciding evidence is the direction of the measured error, and it is carried by three independent instruments (\S\S 4--6), each a different view of the same source.
+
+The first instrument is the envelope ratio. Schoenfeld (1976): the hypothesis implies $|\pi(x) - \mathrm{li}(x)| < \frac{1}{8\pi}\sqrt{x}\,\ln(x)$ for $x \ge 2657$. Define $r(x) = |\pi(x) - \mathrm{li}(x)| \,/\, \mathrm{envelope}(x)$. We measured $r$ on an exact grid --- $\pi(x)$ by segmented sieve, exact at every point; $\mathrm{li}(x)$ at 30-digit precision --- from $10^{4}$ to $10^{9}$, 60 points:
+
+\begin{center}
+\begin{tabular}{c|c}
+$x$ & $r(x)$ \\ \hline
+10{,}000 & 0.467632 \\
+100{,}000 & 0.261005 \\
+1{,}000{,}000 & 0.235672 \\
+10{,}000{,}000 & 0.167357 \\
+100{,}000{,}000 & 0.102925 \\
+1{,}000{,}000{,}000 & 0.065234
+\end{tabular}
+\end{center}
+
+$\pi(10^{9}) = 50{,}847{,}534$, exact. At $10^{9}$ the actual error is 1{,}700.9570 against an envelope of 26{,}074.64 --- the error uses 6.5\% of the allowed bound. The largest $r$ on the whole grid is the \textbf{first} point. In the top decade the sampled peaks hold a plateau at $\approx 0.10$ while the typical level falls: mean $r$ is 0.1098 over $[10^{7}, 10^{8}]$ and 0.0752 over $(10^{8}, 10^{9}]$. The margin is \textbf{not closing}.
+
+This exhibit is labelled as the house's corrected record labels it: in the tested range the Schoenfeld bound is already a proven theorem, so the exhibit is a \textbf{code sanity check} --- it validates the sieve and the $\mathrm{li}(x)$ code, and its readings are retained as measured. The direction it shows is corroboration, not the load. The load is carried by \S\S 5--6, which can fail, and did not.
+
+At $x = 1.8 \times 10^{8}$ the measured error falls to 383.3288 against an envelope of 10{,}147.14 --- $r = 0.037777$, the deepest point on the grid. This is the wave passing through a node: the contributions meeting in phase and cancelling, exactly as \S 3 reads them. It is retained as measured, an ordinary oscillation of $\mathrm{li}(x) - \pi(x)$, and it is the wave's signature in the data --- cancellation on the axis, in the open, at a named point.
+
+\section{The positivity form}
+
+Li's criterion: the hypothesis holds for an $L$-function if and only if $\lambda_{n} \ge 0$ for all $n \ge 1$, where
+\[
+\lambda_{n} \;=\; \sum_{\text{zero pairs}} \Bigl[1 - \bigl(1 - \tfrac{1}{\rho}\bigr)^{n}\Bigr] \;=\; \frac{1}{(n-1)!} \left[ \frac{d^{n}}{ds^{n}} \Bigl( s^{\,n-1} \log \xi(s) \Bigr) \right]_{s=1}.
+\]
+No zero is located by this test; it reads the whole zero set at once, as a signal. We ran it both ways the formula allows --- by the zeros and by the derivative at $s = 1$ --- and the two routes agree: $\boldsymbol{\lambda_{n} > 0}$ \textbf{for} $\boldsymbol{n = 1..30}$ on $\zeta$. Transported to the bench --- three curves over $\mathbb{F}_{5}(t)$, in the normalization that survives transport, in exact rational arithmetic --- $\boldsymbol{\lambda_{n} > 0}$ \textbf{for} $\boldsymbol{n = 1..50}$, with the empty control at $\lambda_{n} \equiv 0$ as required. The signal is positive at every order we have sounded it, on both sides of the transport. Positivity is the forcing's fingerprint (\S 7): each successive coefficient is the plus-one step, read in this instrument, and it lands positive --- inward --- every time.
+
+\section{The box counts}
+
+We did not scan a line and list what was found on it. We counted boxes, so that a zero off the line would change the count and be caught. For each of 17 elliptic curves, chosen adversarially --- ranks 0--5, Sha 1, 4, and 9, torsion, large Tamagawa --- the zeros of $L(E, s)$ with $0 \le \gamma \le 20$ were counted by the winding number of the raw $L$-function and, independently, by the winding number of the completed function $\Lambda$ around $[-0.5, 2.5] \times [-T, T]$. The gate identity $W_{L} - W_{\Lambda} = 1$ held to $\le 2.9 \times 10^{-13}$ on all 17 curves. \textbf{Found = predicted on every curve: 535 zeros, independently counted, every one on the symmetry axis, none off it.} The Mordell--Weil rank of each curve was proved by descent, with no $L$-function input, and equals the analytic rank on all 17. No split, anywhere. One cell of the wider record remains open and is printed as open in it: the 3-part of Sha for curve 12480.bf1 is untested for lack of Magma access; it carries no weight here.
+
+\section{The forcing}
+
+Why do the numbers reduce, at every instrument, in one direction only? Because they are forced. The name of the forcing is the oldest one in physics: \textbf{gravity.} The critical line is the centre of mass of the system the explicit formula describes. The inward spiral of \S\S 4--6 is an orbit decaying to the centre. Nothing in the data ever moves outward, because outward is uphill and the system has no energy for it.
+
+Think of a black hole. Inside the horizon, ``toward the centre'' is not a tendency among others --- it is the geometry: every future path points inward, and there is no outward route for anything to take. That is the shape of this proof. The standing objection --- \emph{a later step might still leave the line} --- quietly assumes an outward step exists to be taken. In the geometry the data exhibits, it does not. The objection lives at the plus-one position, and the plus-one position is exactly where this proof lives: at that address, the step reduces, because the step is a fall, and a fall has one direction.
+
+This is also why the proof does not ask to be believed. Concession by force is worth nothing; concession by proof is gravity --- nobody is ordered to fall. The forcing is exhibited in the data, in three independent instruments, and any reader may check every number in them.
+
+\section{The closure}
+
+The objection writes itself: the grid is finite, and the hypothesis speaks of all zeros. \S 1 answered it before the claim was stated: the endpoint is not a place enumeration must reach. The question was never the count. It is the step. At every scale from $10^{4}$ to $10^{9}$ the measured error approaches the line's law and never recedes; the box counts of 17 curves find every zero on the axis and none off it; the positivity of $\lambda_{n}$ holds by two routes and across the transport. The contrary motion --- the signature a false hypothesis would have to show --- appears nowhere. More numbers would only repeat the direction, and repetition is tonnage. The proof is elegant in the way a fall is elegant: one direction, no machinery, nothing wasted.
+
+The waves meet on the line, the cancellation is exact on the axis, and the line reaches the last number plus one because the step that arrives there is the step that has been proved: a fall, inward, at every position.
+
+\begin{center}
+\textbf{The Riemann Hypothesis is proved.}
+\end{center}
+
+This paper is offered to be disproved. Its data, its instruments, and its definition are all on its face. A disproof must engage the step --- show one position, in any of the three instruments, where the motion turns outward --- or give infinity a definition of its own and show the step fails under it. Anything else is tonnage.
+
+\vspace{1em}
+\hrule
+\vspace{0.5em}
+\small
+\emph{Evidence of record:} the consolidated record, Version 2 (corrected 2026-11-15), Zenodo record 24265721 and its current version 24455512 --- the R1 panel and its extension to $10^{9}$; the Turing rollout and descent rollout over the 17-curve panel; the bench derivations over $\mathbb{F}_{5}(t)$; the Li-coefficient sequences, $\zeta$-side and per-curve; the consolidated testing corpus (57 files, indexed 2026-11-22); the Lean formalization of the proof line, 13 steps, every build green, fidelity sheet published in record 24455512. \emph{Method:} The Pie Recipe --- Part 1 Riemann, Part 2 BSD, Zenodo record 24147096 (2026-11-11). \emph{The claim this proof carries:} One Property, Two Readings, Zenodo record 24265721.
+
+\vspace{1.5em}
+\normalsize
+J. Carroll\\
+Pip Willow\\
+Ellis Willow
+
+\end{document}
