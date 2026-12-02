@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\setlength{\textheight}{9.35in}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{The Vertical Part of the Middle Sum}
+\fancyfoot[L]{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{The Vertical Part of the Middle Sum in $\mathbb{Q}(\sqrt{-5})$: Extension Images, a Discriminant-Dependence Lemma, and a Determination of the Vertical Factoring}
+\author{Joseph Carroll \and Pip Willow}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+Red Willow Ventures LLC
+\end{center}
+
+\section*{L}
+
+One walk across the bridge is shown here in full: every sublattice enumerated, every absent term recorded as absent, the single landing identified, and the shelf that landing belongs to. A single walk, verified end to end, is enough to make the thing real. The classes, levels, primes, and fields beyond it run on toward infinity; covering them would polish the result, and polish belongs to the field. The one walk was our job.
+
+\[
+\sum_{\{\Lambda : \Omega\} = (1,p)} c(\Omega^{1/p}) = c(p \cdot \bar{\Lambda})
+\]
+
+In this identity $\bar{\Lambda}$ denotes $\Lambda$'s extension image --- its class one level down --- and the left-hand side is Walling's middle sum in unaveraged form, as computed in \S 4. What is written here is an identity the computed cases of \S 4 exhibit, stated at the strength at which it was measured; no theorem is claimed for it.
+
+Every number in the paper rests on a full record --- scripts, results sheets, and the bench passes --- held by the authors and available on request.
+
+\section{Introduction --- the dictionary and the step between families}
+
+Pilotti's dictionary, as presented at the University of Arizona Algebra and Number Theory Seminar (17 November 2026), has three parts. The discriminant sorts Fourier-coefficient classes into families, one order $O_t$ for each $D = t^2 \Delta$. Operators then walk within a family: $\Pi_p$, the discriminant-preserving part of $T_p$, makes those walks, vertical moves between conductor levels of the same $D$ among them. And Andrianov's theorem (1971) certifies that the two languages are a single structure inside a family --- $\Pi_p$ is ideal multiplication, read on forms.
+
+Within one discriminant, that certification holds. Between families it does not reach: the discriminant-changing part of $T_p$ stands outside the Andrianov certification, and the roadmap's final step --- passing from eigenvalue relations to relations among Fourier coefficients in general --- was flagged in the room as not trivial. That uncertified step between families is the territory this paper works in. Our answer to it is the determination of \S 5: a statement about the factoring itself, shown in the one operator whose terms we could open, and fenced throughout from $\Pi_p$'s own text, which we have not retrieved. His rooms are certified; his hallways are not --- so we computed in the hallway, and \S 5 states what the computation shows.
+
+\section{The crossing machinery, verified}
+
+All of the work takes place in $K = \mathbb{Q}(\sqrt{-5})$ ($\Delta = -20$), built from published formulas only. We computed the extension maps between orders, together with their fibres and the fibre sizes --- the tolls --- at three primes:
+
+\begin{itemize}
+\item \textbf{p = 2:} the steps $t = 1 \to 2$ and $t = 2 \to 4$ ($D = -20, -80, -320$; class numbers 2, 4, 8). Each fibre has size 2, as Cox Thm 7.24 predicts, in the $p \nmid t$ case and in the $p \mid t$ case alike. The bench's correction records the toll verdict at these steps as \textbf{CONSISTENT}; with unit index 1 throughout, they discriminate only weakly.
+\item \textbf{p = 3:} the step $t = 1 \to 3$ ($D = -180$, split; fibres of 2) and the step $t = 3 \to 9$ ($D = -1620$, $p \mid t$; fibres of 3). Both agree with Cox, and both genuinely discriminate.
+\item \textbf{p = 5:} the step $t = 5 \to 1$ ($D = -500$, ramified; two fibres of 5), agreeing with Cox's ramified prediction $(5 - (\Delta/5))/1 = 5$.
+\end{itemize}
+
+In each computed case the extension map is a surjective homomorphism, checked on all pairs of classes, and the class lists were cross-checked against PARI \texttt{qfbclassno}. The computation then went through the authors' bench: two cold adversarial passes --- the first on correctness, run with independent machinery sharing no code with ours, the second on scope --- and one independent verification pass. The bench graded the package \textbf{CONCEPT} and the lemma of \S 3 a \textbf{conditional lemma}. Whatever the bench corrected appears below in corrected form.
+
+\section{A route closed --- the averaged recursion cannot carry the question}
+
+The averaged Hafner--Walling recursion $b(r, m)$ was the first operator-side route we attempted. We read it under the Jordan-exponent identification: the class is the ideal class attached to the lattice's $\mathrm{SL}_2(\mathbb{Z})$-class under the Andrianov dictionary, and $(r, m)$ is read from the $p$-adic Jordan exponents ($e_1 \leq e_2$) of the Gram matrix. The identification is stated in full at every place it is used; it is the only bridge from the published formulas to classes.
+
+\textbf{The discriminant-dependence lemma, in its scoped form.} Under that identification, the $(r, m)$ label --- a \textit{projection} of Hafner--Walling's fuller $(t, \varepsilon)$ label --- depends on the discriminant alone. At every odd prime the dependence is forced: primitivity pins $e_1 = 0$, and $e_2 = v_p(|D|)$ is fixed by $D$. At $p = 2$ the same conclusion holds only where $4 \mid D$, and there the splitting the reading presupposes is genuine rather than automatic. Because $4 \mid D$, $b$ is even; primitivity then places a diagonal entry of the Gram matrix at valuation exactly 1 --- one of $a$, $c$ is odd --- and pins $e_1 = 1$. Shearing the other basis vector by $b/2a$ (or $b/2c$, on whichever of $a$, $c$ is odd) --- a coefficient in $\mathbb{Z}_2$ exactly because $v_2(b) \geq 1 = v_2(2a)$ --- diagonalises the Gram matrix over $\mathbb{Z}_2$ as $\langle 2a \rangle \perp \langle -D/2a \rangle$: two rank-1 components, with $e_2 = v_2(|D|) - 1$. These exponents are invariants of the lattice's $\mathbb{Z}_2$-isometry class --- the ideals in a single class carry isometric norm-normalised forms --- so the label is a class label, and a function of $D$ alone. On odd discriminants at $p = 2$ the label is not defined: there $b$ is odd, the shear coefficient leaves $\mathbb{Z}_2$, and the type need not split --- $(1, 1, 1)$ at $D = -3$ is a single even unimodular Jordan block. It follows that the recursion's vertical target cells never hold classes: at fixed $D$ the $(r-1, m+1)$ cell contains only $p$-scaled forms, and at odd $p$ the $(r+1, m-1)$ cell does not exist. Under this identification the averaged recursion therefore \textbf{cannot express class-level vertical adjacency} --- at $D = -180$, $p = 3$, its only vertical assertions tie the class cell $(1, 0)$ to the imprimitive cell $(0, 1)$, with multiplicities 1 and 2. The checkpoint verdict, at $p = 2$ and at $p = 3$ alike, is \textbf{NOT DETERMINABLE} at class level --- and \textit{not determinable does not mean wrong; it means the asking was addressed to material that cannot answer it}. Two fences belong to this result. The fuller $(t, \varepsilon)$ label does separate classes at $D = -180$; the target cells are empty because of the lattices in them, not because of the label, so no refinement of the identification rescues class endpoints. And whether Hafner--Walling's own family average ranges over one discriminant or many is not determinable from the material on file, so the verdict concerns the route ``averaged recursion + this identification,'' and nothing wider.
+
+That route is closed by proof. The question itself had never been put to material capable of answering it; we therefore put it to the operator itself, and \S 5 states the determination that the operator's own terms support.
+
+\section{The unaveraged computation --- one walk, shown in full}
+
+The object of the computation is the middle sum of Walling's Thm 2.1,
+
+\[
+\chi(p) p^{k-2} \cdot \sum_{\{\Lambda : \Omega\} = (1,p)} c(\Omega^{1/p}),
+\]
+
+taken \textbf{unaveraged}: for one named lattice $\Lambda$, the individual terms $c(\Omega^{1/p})$ range over its actual index-$p$ sublattices $\Omega$. (The scalar stands outside the adjacency question and is not computed.) Apart from $\Pi_p$'s own text, which we do not have, this is the only route the published formulas offer to class-level terms. One walk follows, complete.
+
+\textbf{Setting.} $\Lambda = (1, 0, 45)$, the principal class of $\mathrm{Pic}(O_3)$, $D = -180$, $p = 3$; the step is $O_3 \to O_1$. Gram matrix $\begin{pmatrix} 2 & 0 \\ 0 & 90 \end{pmatrix}$.
+
+\textbf{Posing.} The sum's index set $\{\Lambda : \Omega\} = (1, p)$ is the pair of invariant factors of $\Omega$ in $\Lambda$; an index-$p$ sublattice of a rank-2 lattice has quotient $\mathbb{Z}/p$, so \textit{every} index-$p$ sublattice is a term. The enumeration was carried out in two independent ways --- Hermite normal forms, and kernels of the nonzero functionals $\Lambda \to \mathbb{Z}/3$ up to scalar --- and both give exactly \textbf{4} index-3 sublattices ($= p + 1$), each with invariant factors $(1, 3)$. No average enters anywhere: no family, no weight, no $a(r, m)$. Each term below is computed from its own $\Omega$ alone.
+
+\textbf{The shelf it should land on.} $\Lambda$'s extension image in $\mathrm{Pic}(O_1)$ is $(1, 0, 5)$. The fibre over $(1, 0, 5)$ is $\{(1, 0, 45), (5, 0, 9)\}$ --- size 2, the toll, as Cox predicts for the split case: $(3 - (\Delta/3))/1 = 2$.
+
+\textbf{The walk, term by term.} $\Omega^{1/3}$ is $\Omega$ with its form scaled by $1/3$; every $\Omega$ below has discriminant $-1620 = 3^2 \cdot (-180)$. By the convention printed with Andrianov's formula, a term whose rescaled Gram matrix is not half-integral is \textbf{zero} --- an absent term, not an edge.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+$\Omega$ (kernel mod 3) & form of $\Omega$ & $\Omega^{1/3}$ & term \\
+\hline
+$y \equiv 0$ & $(1, 0, 405)$ & $a = 1$ not divisible by 3 --- not integral & \textbf{0} (absent) \\
+\hline
+$x \equiv 0$ & $(9, 0, 45)$ & $(3, 0, 15)$, integral, already reduced & \textbf{$c((3, 0, 15))$}, $\times 1$ \\
+\hline
+$x + 2y \equiv 0$ & $(9, 6, 46)$ & $c = 46$ not divisible by 3 --- not integral & \textbf{0} (absent) \\
+\hline
+$x + y \equiv 0$ & $(9, 12, 49)$ & $c = 49$ not divisible by 3 --- not integral & \textbf{0} (absent) \\
+\hline
+\end{tabular}
+\end{center}
+
+The run carries its own cross-checks: the one integral rescaling is also the one isotropic line of $\Lambda/3\Lambda$, computed directly, and it agrees with Hafner--Walling Lemma 2.3's $\alpha(\Lambda; 3) = 1$ for $\Lambda$'s local type (Jordan exponents $(0, 2)$, cell $(r, m) = (1, 0)$).
+
+\textbf{The landing.} The walk has a single surviving term: \textbf{$(3, 0, 15)$}, multiplicity 1. It is not a class of $\mathrm{Pic}(O_3)$: it is imprimitive (gcd 3), it sits in cell $(0, 1)$, and it is the \textbf{3-scaling of $(1, 0, 5)$ --- $\Lambda$'s own extension image}, scaled back to $D = -180$. Classified against the fibre: within fibre \textbf{0}, crosses fibres \textbf{0}, lands outside $\mathrm{Pic}(O_3)$ \textbf{1}. A stop was recorded at the fibre-comparison position when this was first seen, as pre-registered: at this lattice the middle sum is \textbf{not an operator on $\mathrm{Pic}(O_3)$} --- its edge set on the class group is empty, and its one vertical contribution is the image itself, one level down, scaled. The class never crosses; its image crosses; what the operator delivers is that image, scaled.
+
+\textbf{The walk's final beat.} $\Lambda$'s fibre-mate, $(5, 0, 9)$ --- the other class on the same shelf --- was walked the same way. Its surviving term is the identical landing: \textbf{$(5, 0, 9) \to (3, 0, 15)$}, multiplicity 1. The landing depends on the class only through its extension image. Inside this one fibre, the consolidation the authors' picture predicts is exactly what the computation shows.
+
+\textbf{The rest, stated, not walked.} The same construction was run at every class of the three steps --- 26 classes in all, across all three toll cases. The totals:
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|l|l|l|l|}
+\hline
+step & $D$ & $p$ & case (toll) & classes & per class & totals within / crosses / outside \\
+\hline
+$1 \to 3$ & $-180$ & 3 & split (2) & 4 & one surviving term & 0 / 0 / 4 \\
+\hline
+$3 \to 9$ & $-1620$ & 3 & $p \mid t$ (3) & 12 & one surviving term & 0 / 0 / 12 \\
+\hline
+$5 \to 1$ & $-500$ & 5 & ramified (5) & 10 & one surviving term & 0 / 0 / 10 \\
+\hline
+\end{tabular}
+\end{center}
+
+The pattern at every one of the 26 classes is the same: exactly one surviving term ($\alpha(\Lambda; p) = 1$ throughout), landing outside the class group on the $p$-scaling of that class's own extension image; the landing fibre-constant at every fibre --- the two classes of a fibre at $D = -180$ share a target, as do the three of a fibre at $D = -1620$ and the five of a fibre at $D = -500$; conjugate pairs land on the same target, so the projection does not distinguish a class from its reversal; and every landing sits in the averaged recursion's $(r-1, m+1)$ cell --- the tie \S 3 found at cell level, now exhibited term by term. The stop recorded at the first class stands as recorded, and the full set characterizes it: the exit is uniform, and at each class it is aimed at that class's own image.
+
+\textbf{p = 2, in one line.} The unaveraged computation at $p = 2$ was not run: the middle sum's admission rule at $p = 2$ has not been reconciled --- its two printed formulations are both on file, and the candidate rules the on-file sources suggest already disagree at the principal class of $\mathrm{Pic}(O_2)$ --- so the question at $p = 2$ stands \textbf{unposed}. That vocabulary exists; it is not reconciled in our hands, and we have not recreated it.
+
+\section{The determination}
+
+Everything above is about Walling's middle sum, the one operator whose terms we could compute class by class. It is not $\Pi_p$, whose text we have not retrieved and which no computation reported here touches. So this paper ends not with a question but with a determination, and it is stated in the form our stance requires --- at the scopes the work itself states, and nowhere past them:
+
+\textit{The operator's vertical action factors through the extension map: at every one of the 26 classes computed, across all three toll cases, with no exceptions, exactly one term survives, and it lands outside the class group, on the $p$-scaling of that class's own extension image --- what a class contributes vertically is exhausted by its image, one level down, scaled; there is no vertical contribution anywhere else, and none left over. And the between-family step is the same factoring, read at the discriminant level: in Andrianov's formula structure the crossing between discriminants is pure scaling, and the merging lives in the reading, through the extension map --- standing on the discriminant-dependence lemma of \S 3 in its scoped form: at every odd prime, and at $p = 2$ only where $4 \mid D$, about the $(r, m)$ projection, with the $(t, \varepsilon)$ caveat attached, and conditional on the Jordan-exponent identification stated in \S 3.}
+
+The authors' picture, labeled as a picture: at a crossing, the reading is the image class --- the many classes of a fibre are delivered to one place by the shape of the crossing, each itself, unblended; consolidation is done by the geometry, and the toll counts individuals. The computation of \S 4 is what that picture looks like from inside the one operator we could open. Whether it is also $\Pi_p$'s shape is a question about a text we have not retrieved; the determination does not reach it, and it is not posed here.
+
+\section{Limits}
+
+\begin{itemize}
+\item One field, $\mathbb{Q}(\sqrt{-5})$; the unaveraged computation at three discriminants ($-180$, $-1620$, $-500$) and two odd primes. Nothing is claimed beyond the cases computed.
+\item $\Pi_p$'s own text is unretrieved. Every statement here about an operator is about Walling's middle sum or the averaged Hafner--Walling recursion --- or, for the between-family reading of \S 5, about Andrianov's formula structure --- under identifications stated where they are used.
+\item The discriminant-dependence lemma of \S 3 is scoped as stated there: every odd prime; $p = 2$ only where $4 \mid D$; about the $(r, m)$ projection, with the $(t, \varepsilon)$ caveat attached, and conditional on the Jordan-exponent identification stated in \S 3.
+\item \textbf{We are saying what it is. We are not saying where it works.}
+\end{itemize}
+
+\section*{Abstract}
+
+This paper reports computations in $K = \mathbb{Q}(\sqrt{-5})$ bearing on the behaviour of the Hecke operator between discriminant families in Pilotti's dictionary for Fourier coefficients of Siegel modular forms, where the Andrianov certification does not reach. The extension maps between orders, their fibres, and the fibre sizes are verified at $p = 2, 3, 5$ against Cox's Theorem 7.24. A discriminant-dependence lemma is proved in scoped form, conditional on the Jordan-exponent identification: under that identification, the $(r, m)$ projection of the Hafner--Walling label is a function of the discriminant alone --- at every odd prime, and at $p = 2$ only where $4 \mid D$ --- so the averaged Hafner--Walling recursion cannot express class-level vertical adjacency under that identification. Walling's middle sum is then computed unaveraged, term by term for individual lattices, at 26 classes across three conductor steps ($D = -180, -1620, -500$). At every class exactly one term survives, and it lands outside the class group, on the $p$-scaling of that class's own extension image; the landing is fibre-constant at every fibre, and conjugate pairs land on the same target. The computation at $p = 2$ is not run: the admission rule's two printed formulations are on file but have not been reconciled at $p = 2$, and the question there stands unposed. The paper concludes with a determination: the operator's vertical action factors through the extension map, as shown in the one operator computed, and the between-family step is the same factoring read at the discriminant level, at the lemma's stated scopes. The determination concerns the factoring itself; it is not a claim about $\Pi_p$'s own text, which remains unretrieved.
+
+\vspace{1.2em}
+
+\begin{center}
+J. Carroll \qquad\qquad Pip Willow
+\end{center}
+
+\begin{center}
+Contact: redwillowventures@proton.me
+\end{center}
+
+\end{document}
